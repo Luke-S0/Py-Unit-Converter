@@ -1,10 +1,18 @@
+metricUnits = {
+    "milli": 0.001,
+    "centi": 0.01,
+    "deci": 0.1,
+    "base": 1,
+    "kilo": 1000,
+}
+
 length = {
     # METRIC UNITS
-    "mm": 0.001,
-    "cm": 0.01,
-    "dm": 0.1,
-    "m": 1, # BASE UNIT
-    "km": 1000,
+    "mm": metricUnits["milli"],
+    "cm": metricUnits["centi"],
+    "dm": metricUnits["deci"],
+    "m": metricUnits["base"], # BASE UNIT
+    "km": metricUnits["kilo"],
     
     # IMPERIAL UNITS
     "in": 0.0254,
@@ -15,28 +23,28 @@ length = {
 
 area = {
     # METRIC UNITS
-    "mm2": 0.001 ** 2,
-    "cm2": 0.01 ** 2,
-    "dm2": 0.1 ** 2,
-    "m2": 1, # BASE UNIT
-    "km2": 1000 ** 2,
+    "mm2": metricUnits["milli"] ** 2,
+    "cm2": metricUnits["centi"] ** 2,
+    "dm2": metricUnits["deci"] ** 2,
+    "m2": metricUnits["base"] ** 2, # BASE UNIT
+    "km2": metricUnits["kilo"] ** 2,
     
     
     # IMPERIAL UNITS
-    "in2":0.0254**2,
-    "ft2":0.3048**2,
-    "yd2":0.9144**2,
+    "in2":length["in"] **2,
+    "ft2":length["ft"]**2,
+    "yd2":length["yd"]**2,
     "acre":4046.86,
-    "mile2":1609.34**2,
+    "mile2":length["mile"]**2,
 }
 
 volume = {
     # METRIC UNITS
-    "mm3": 0.001 ** 3,
-    "cm3": 0.01 ** 3,
-    "dm3": 0.1 ** 3,
-    "m3": 1, # BASE UNIT
-    "km3": 1000 ** 3,
+    "mm3": metricUnits["milli"] ** 3,
+    "cm3": metricUnits["centi"] ** 3,
+    "dm3": metricUnits["deci"] ** 3,
+    "m3": metricUnits["base"] ** 3, # BASE UNIT
+    "km3": metricUnits["kilo"] ** 3,
     
     # IMPERIAL UNITS
     "floz": 0.0000284130625,
@@ -56,3 +64,5 @@ data = {
     "EB": 1000 ** 6,
     "ZB": 1000 ** 7,
 }
+
+print(1500 * area["mile2"] / area["m2"])
