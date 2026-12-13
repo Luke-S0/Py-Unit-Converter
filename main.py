@@ -4,6 +4,12 @@ metricUnits = {
     "deci": 0.1,
     "base": 1,
     "kilo": 1000,
+    "mega": 1000 ** 2,
+    "giga": 1000 ** 3,
+    "tera": 1000 ** 4,
+    "peta": 1000 ** 5,
+    "exa": 1000 ** 6,
+    "zetta": 1000 ** 7
 }
 
 length = {
@@ -52,17 +58,32 @@ volume = {
     "gal": 0.00454609,
 }
 
+mass = {
+    # METRIC UNITS
+    "mg": metricUnits["milli"],
+    "cg": metricUnits["centi"],
+    "dg": metricUnits["deci"],
+    "g": metricUnits["base"], # BASE UNIT
+    "kg": metricUnits["kilo"],
+    
+}
+
 data = {
+    # Bits, nibbles and bytes
     "b": 0.125,
     "nibble": 0.5,
     "B": 1, # BASE UNIT
-    "KB": 1000,
-    "MB": 1000 ** 2,
-    "GB": 1000 ** 3,
-    "TB": 1000 ** 4,
-    "PB": 1000 ** 5,
-    "EB": 1000 ** 6,
-    "ZB": 1000 ** 7,
+
+    # Metric prefixes
+    "KB": metricUnits["kilo"],
+    "MB": metricUnits["mega"],
+    "GB": metricUnits["giga"],
+    "TB": metricUnits["tera"],
+    "PB": metricUnits["peta"],
+    "EB": metricUnits["exa"],
+    "ZB": metricUnits["zetta"],
+
+    # Binary prefixes
 }
 
 print(1500 * area["mile2"] / area["m2"])
